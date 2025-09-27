@@ -1,0 +1,36 @@
+package com.balazsando.structuredconcurrency.flightbook;
+
+import java.util.Collection;
+import java.util.Comparator;
+import java.util.concurrent.ConcurrentLinkedQueue;
+import java.util.concurrent.StructuredTaskScope;
+
+public class TravelScope extends StructuredTaskScope<Travel> {
+    private volatile Collection<Travel> travels = new ConcurrentLinkedQueue<>();
+    private volatile Collection<Throwable> exceptions = new ConcurrentLinkedQueue<>();
+
+    @Override
+    protected void handleComplete(Subtask<? extends Travel> subtask) {
+        switch (subtask.state()) {
+            case UNAVAILABLE -> throw new IllegalStateException("Task should be done");
+            case SUCCESS -> this.travels.add(subtask.get());
+            case FAILED -> this.exceptions.add(subtask.exception());
+        }
+    }
+
+    public FlightException exceptions() {
+        FlightException flightException = new FlightException();
+        this.exceptions.forEach(flightException::addSuppressed);
+
+        return flightException;
+    }
+
+    private class FlightException extends RuntimeException {
+    }
+
+    public Travel bestTravel() {
+        return this.travels.stream()
+                .min(Comparator.comparing(Travel::price))
+                .orElseThrow(this::exceptions);
+    }
+}

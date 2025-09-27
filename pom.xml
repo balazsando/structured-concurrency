@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.balazsando</groupId>
+    <artifactId>asynchronous-programming</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <properties>
+        <maven.compiler.source>23</maven.compiler.source>
+        <maven.compiler.target>23</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.1.0</version>
+                <configuration>
+                    <mainClass>com.example.Main</mainClass>
+                    <systemProperties>
+                        <systemProperty>
+                            <key>com.sun.management.jmxremote</key>
+                            <value>true</value>
+                        </systemProperty>
+                        <systemProperty>
+                            <key>com.sun.management.jmxremote.port</key>
+                            <value>9010</value>
+                        </systemProperty>
+                        <systemProperty>
+                            <key>com.sun.management.jmxremote.rmi.port</key>
+                            <value>9010</value>
+                        </systemProperty>
+                        <systemProperty>
+                            <key>java.rmi.server.hostname</key>
+                            <value>0.0.0.0</value>
+                        </systemProperty>
+                        <systemProperty>
+                            <key>com.sun.management.jmxremote.local.only</key>
+                            <value>false</value>
+                        </systemProperty>
+                        <systemProperty>
+                            <key>com.sun.management.jmxremote.authenticate</key>
+                            <value>false</value>
+                        </systemProperty>
+                        <systemProperty>
+                            <key>com.sun.management.jmxremote.ssl</key>
+                            <value>false</value>
+                        </systemProperty>
+                    </systemProperties>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.1.0</version>
+                <configuration>
+                    <mainClass>com.balazsando.virtualthread.Inspect</mainClass>
+                    <arguments/>
+                    <systemProperties>
+                        <systemProperty>
+                            <key>jdk.internal.vm</key>
+                            <value>ALL-UNNAMED</value>
+                        </systemProperty>
+                    </systemProperties>
+                    <executable>java</executable>
+                    <commandlineArgs>
+                        --enable-preview --add-exports java.base/jdk.internal.vm=ALL-UNNAMED
+                    </commandlineArgs>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <source>23</source>
+                    <target>23</target>
+                    <compilerArgs>--enable-preview</compilerArgs>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+
+
+</project>
